@@ -1,0 +1,7 @@
+# Rust toolchain Alder Browser — dipin ke 1.92 (MSRV Tauri 2.13.0).
+# Alasan: Tauri 2.13 butuh rustc >= 1.92 (profile_identifier, dsb.).
+# PENTING (pelajaran PR #8 Kang-Muse): action dtolnay/rust-toolchain
+# MENGABAIKAN file ini — workflow .github/workflows/build-windows.yml
+# juga di-pin eksplisit ke "1.92". Jangan hapus pin di workflow.
+[toolchain]
+channel = "1.92"

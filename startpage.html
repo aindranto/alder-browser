@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda — Alder Browser</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f4f7f5; color: #1c2b21; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 64px 20px 40px; }
+  .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .leaf { width: 44px; height: 44px; border-radius: 12px; background: #1f6b3a; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; }
+  h1 { font-size: 26px; margin: 0; }
+  p.sub { color: #5b6b60; margin: 4px 0 28px; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; padding: 13px 16px; font-size: 16px; border: 2px solid #cfe0d4;
+    border-radius: 12px; outline: none; background: #fff; }
+  input[type=text]:focus { border-color: #1f6b3a; }
+  button { padding: 13px 22px; font-size: 15px; font-weight: 700; color: #fff; background: #1f6b3a;
+    border: none; border-radius: 12px; cursor: pointer; }
+  button:hover { background: #17552e; }
+  .links { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .links button { background: #fff; color: #1f6b3a; border: 1px solid #cfe0d4; font-weight: 600; padding: 9px 14px; }
+  h2 { font-size: 15px; color: #5b6b60; margin: 34px 0 8px; text-transform: uppercase; letter-spacing: .06em; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a { display: block; padding: 10px 12px; background: #fff; border: 1px solid #e3ebe5; border-radius: 10px;
+    margin-bottom: 6px; color: #1c2b21; text-decoration: none; font-size: 14px; }
+  li a:hover { border-color: #1f6b3a; }
+  li a small { display: block; color: #7a8a7e; font-size: 12px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .empty { color: #7a8a7e; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><div class="leaf">&#127811;</div><h1>Alder Browser</h1></div>
+  <p class="sub">Browser desktop Windows &mdash; cepat, privat, tanpa iklan.</p>
+  <form id="search-form">
+    <input id="q" type="text" placeholder="Cari atau ketik alamat web&hellip;" autocomplete="off" autofocus>
+    <button type="submit">Cari</button>
+  </form>
+  <div class="links">
+    <button data-url="https://duckduckgo.com">DuckDuckGo</button>
+    <button data-url="https://www.google.com">Google</button>
+    <button data-url="https://www.youtube.com">YouTube</button>
+    <button data-url="https://github.com">GitHub</button>
+  </div>
+  <h2>Terakhir dikunjungi</h2>
+  <ul id="recent"><li class="empty">Memuat&hellip;</li></ul>
+  <h2>Bookmark</h2>
+  <ul id="bookmarks"><li class="empty">Memuat&hellip;</li></ul>
+</div>
+<script type="module" src="/src/startpage.ts"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Alder Browser — gitignore (siap publish; belum ada repo, jangan buat tanpa persetujuan)
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+.DS_Store
+
+# tsc emit di samping sumber (build artifact, bukan sumber)
+src/*.js

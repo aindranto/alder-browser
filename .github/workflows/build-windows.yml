@@ -1,0 +1,77 @@
+# Build Windows Alder Browser (MSI + NSIS)
+# Dijalankan di GitHub Actions (windows-2025). Build Windows TIDAK bisa
+# dilakukan di Linux — workflow ini satu-satunya jalan resmi ke .exe/.msi.
+#
+# Repo `alder-browser` berisi proyek Tauri ini di root (package.json,
+# src-tauri/, .github/ sejajar). Jadi TIDAK ada `working-directory: app`.
+#
+# Pelajaran dari Kang-Muse PR #8: toolchain Rust WAJIB di-pin eksplisit di
+# workflow (dtolnay/rust-toolchain mengabaikan rust-toolchain.toml).
+# Tauri 2.13 butuh Rust >= 1.92 (MSRV); pakai 1.92.
+
+name: build-windows
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-2025
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Setup Rust 1.92
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.92"
+          targets: x86_64-pc-windows-msvc
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Rust check (cepat, gagal lebih awal bila API salah)
+        run: cargo check --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
+
+      - name: Rust unit tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build Tauri (MSI + NSIS)
+        run: npm run tauri -- build --target x86_64-pc-windows-msvc --bundles msi,nsis
+
+      - name: Upload MSI
+        uses: actions/upload-artifact@v4
+        with:
+          name: alder-browser-msi
+          path: src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
+          if-no-files-found: error
+
+      - name: Upload NSIS
+        uses: actions/upload-artifact@v4
+        with:
+          name: alder-browser-nsis
+          path: src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+          if-no-files-found: error
